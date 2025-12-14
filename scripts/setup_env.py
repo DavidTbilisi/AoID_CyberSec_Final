@@ -45,11 +45,11 @@ def load_solve_app():
     app_spec.loader.exec_module(app)
     sys.modules["app"] = app
 
-    # Load solve_app which depends on `app`
-    spec = importlib.util.spec_from_file_location("solve_app", ROOT / "solve_app.py")
-    solve_app = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(solve_app)
-    return solve_app
+    # # Load solve_app which depends on `app`
+    # spec = importlib.util.spec_from_file_location("solve_app", ROOT / "solve_app.py")
+    # solve_app = importlib.util.module_from_spec(spec)
+    # spec.loader.exec_module(solve_app)
+    # return solve_app
 
 
 def seed(db_path="app.db"):
@@ -63,12 +63,12 @@ def seed(db_path="app.db"):
         ("bob", "bobpw", "user"),
     ]
 
-    for username, password, role in users:
-        pw_hash = solve_app.hash_password(password)
-        cur.execute(
-            "INSERT OR IGNORE INTO users (username, password_hash, role) VALUES (?, ?, ?)",
-            (username, pw_hash, role),
-        )
+    # for username, password, role in users:
+    #     pw_hash = solve_app.hash_password(password)
+    #     cur.execute(
+    #         "INSERT OR IGNORE INTO users (username, password_hash, role) VALUES (?, ?, ?)",
+    #         (username, pw_hash, role),
+    #     )
 
     conn.commit()
     cur.execute("SELECT id, username, role FROM users ORDER BY id")
